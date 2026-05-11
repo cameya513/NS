@@ -1,0 +1,53 @@
+#include <bits/stdc++.h> 
+using namespace std; 
+// Simple XOR function 
+string XOR(string a, string b) { 
+string result = ""; 
+for (int i = 0; i < a.size(); i++) 
+result += (a[i] == b[i]) ? '0' : '1'; 
+return result; 
+} 
+// Simple function (f-function) 
+string functionF(string right, string key) { 
+return XOR(right, key); // simplified 
+} 
+// Encryption 
+string encrypt(string pt, string key) { 
+string left = pt.substr(0, pt.size()/2); 
+string right = pt.substr(pt.size()/2); 
+for (int i = 0; i < 4; i++) { // reduced rounds 
+string temp = right; 
+
+        right = XOR(left, functionF(right, key)); 
+        left = temp; 
+    } 
+ 
+    return left + right; 
+} 
+ 
+// Decryption 
+string decrypt(string ct, string key) { 
+    string left = ct.substr(0, ct.size()/2); 
+    string right = ct.substr(ct.size()/2); 
+ 
+    for (int i = 0; i < 4; i++) { 
+        string temp = left; 
+        left = XOR(right, functionF(left, key)); 
+        right = temp; 
+    } 
+ 
+    return left + right; 
+} 
+ 
+int main() { 
+    string pt = "11001100"; // 8-bit example 
+    string key = "10101010"; 
+ 
+    string ct = encrypt(pt, key); 
+    cout << "Encrypted: " << ct << endl; 
+ 
+    string dt = decrypt(ct, key); 
+    cout << "Decrypted: " << dt << endl; 
+ 
+    return 0; 
+} 
