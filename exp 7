@@ -1,0 +1,17 @@
+def simple_cipher(text, key): 
+# Cycles the key to match text length and XORs each character 
+result = "" 
+for i in range(len(text)): 
+# XOR the character code with the key character code 
+char_code = ord(text[i]) ^ ord(key[i % len(key)]) 
+result += chr(char_code) 
+return result 
+# --- Execution --- 
+my_key = "supersecret" 
+message = "Hello I2IT student!" 
+# Encrypt 
+encrypted = simple_cipher(message, my_key) 
+print(f"Encrypted: {repr(encrypted)}") 
+# Decrypt (XORing again with the same key brings the original back) 
+decrypted = simple_cipher(encrypted, my_key) 
+print(f"Decrypted: {decrypted}")
