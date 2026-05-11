@@ -1,0 +1,47 @@
+// C++ Program for Vigenere Cipher 
+#include <iostream> 
+#include <algorithm> 
+using namespace std; 
+ 
+// Step 4: Repeat keyword until it matches plaintext length 
+string generateKey(string str, string key) 
+{ 
+    int i = 0; 
+    while (key.length() < str.length()) 
+    { 
+        key.push_back(key[i % key.length()]); 
+        i++; 
+    } 
+    return key; 
+} 
+ 
+// Step 6 & 7: Encryption using C = (P + K) mod 26 
+string cipherText(string str, string key) 
+{ 
+    string cipher_text; 
+ 
+    for (int i = 0; i < str.length(); i++) 
+    { 
+        // Step 5: Convert letters to numbers (A=0 to Z=25 implicitly) 
+        char x = (str[i] + key[i]) % 26; 
+ 
+        // Step 8: Convert result back to letters 
+        x += 'A'; 
+ 
+        cipher_text.push_back(x); 
+    } 
+    return cipher_text; 
+} 
+ 
+// Decryption using P = (C - K + 26) mod 26 
+string originalText(string cipher_text, string key) 
+{ 
+    string orig_text; 
+ 
+    for (int i = 0; i < cipher_text.length(); i++) 
+    {  
+char x = (cipher_text[i] - key[i] + 26) % 26; 
+x += 'A'; 
+orig_text.push_back(x); 
+} 
+return orig_text; 
